@@ -5,7 +5,9 @@
     "validate": "ai-primitives-hub collection validate",
     "validate:verbose": "ai-primitives-hub collection validate --verbose",
     "validate:skills": "ai-primitives-hub skill validate",
-    "build": "ai-primitives-hub bundle build"
+    "build": "ai-primitives-hub bundle build",
+    "blueprint:check": "node scripts/check-blueprint.mjs",
+    "blueprint:update": "node scripts/check-blueprint.mjs --update"
   },
   "devDependencies": {
     "@ai-primitives-hub/cli": "0.2.3"

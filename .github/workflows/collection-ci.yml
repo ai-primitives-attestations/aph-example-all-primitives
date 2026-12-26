@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the attested synthetic release
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -13,13 +18,29 @@ permissions:
 
 jobs:
   blueprint:
-    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@c58fa8f61a0750ac7530492bb7e14f3af386221e
+    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@8362ea42f9d55e141a5d2e4fd2f23555a42fd4c5
     with:
       collection-file: collections/all-primitives.collection.yml
-      blueprint-ref: c58fa8f61a0750ac7530492bb7e14f3af386221e
+      blueprint-ref: 8362ea42f9d55e141a5d2e4fd2f23555a42fd4c5
       bundle-version: 1.0.0
-      publish: false
-      attest: false
+      publish: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+      attest: ${{ github.event_name == 'workflow_dispatch' }}
+
+  blueprint-update-check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Check latest blueprint release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run blueprint:check
 
   verify-plugin:
     needs: blueprint

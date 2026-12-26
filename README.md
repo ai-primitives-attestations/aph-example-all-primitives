@@ -20,6 +20,7 @@ npm run validate
 npm run validate:skills
 npm run validate:skills -- --skills-dir plugins/example-plugin/skills
 node plugins/example-plugin/scripts/check-fixture.js
+npm run blueprint:check
 ```
 
 For a bundle, commit the source first: the CLI builds the committed revision.
@@ -29,7 +30,21 @@ npm run build -- --collection-file collections/all-primitives.collection.yml --v
 python3 tests/check-plugin-bundle.py out/dist/all-primitives/all-primitives.bundle.zip
 ```
 
-The repository calls a pinned revision of the `aph-blueprint-ci` reusable
-workflow. Attestation and publication remain disabled. The existing digest
-gate detects changes to downloaded artifacts relative to same-build evidence;
-it does not authenticate the producer or prove client-side installation.
+## Blueprint maintenance and attestation
+
+`npm run blueprint:check` compares both workflow pins to the latest published
+blueprint release and reports differences without changing files. Run
+`npm run blueprint:update` to update both pins locally, then review and commit
+the diff. The script requires the GitHub CLI and access to the public blueprint
+repository. It does not update itself or commit changes.
+
+Pushes and pull requests validate and build without creating attestations.
+A manual workflow dispatch creates a public attestation for the bundle and
+manifest. Selecting `publish` also creates a public synthetic release after
+the attestation gate passes and runs a separate download-and-verify job.
+Public attestation metadata may be permanently recorded.
+
+The digest inventory comes from the same build. Attestation verifies artifact
+bytes and signer identity, not content safety, freshness or client-side
+installation. Independent consumers must provision their own trusted
+repository, workflow and commit policy.
