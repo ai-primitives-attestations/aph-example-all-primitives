@@ -13,10 +13,10 @@ permissions:
 
 jobs:
   blueprint:
-    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@2da23d52f117dfdff4faebba1b31fbadcfe3a4bd
+    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@c58fa8f61a0750ac7530492bb7e14f3af386221e
     with:
       collection-file: collections/all-primitives.collection.yml
-      blueprint-ref: 2da23d52f117dfdff4faebba1b31fbadcfe3a4bd
+      blueprint-ref: c58fa8f61a0750ac7530492bb7e14f3af386221e
       bundle-version: 1.0.0
       publish: false
       attest: false
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24"
       - run: npm ci
