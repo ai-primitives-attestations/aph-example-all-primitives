@@ -38,6 +38,28 @@ blueprint release and reports differences without changing files. Run
 the diff. The script requires the GitHub CLI and access to the public blueprint
 repository. It does not update itself or commit changes.
 
+An optional synthetic TUF mode selects the exact approved blueprint release,
+not GitHub's latest. It requires a separately provisioned public root,
+fingerprint, current policy floor and persistent cache:
+
+```sh
+python3 -m venv out/tuf-venv
+out/tuf-venv/bin/python -m pip install -r requirements-tuf.txt
+npm run blueprint:check -- \
+  --tuf-url "$TUF_URL" --tuf-root "$TUF_ROOT" \
+  --tuf-root-sha256 "$TUF_ROOT_SHA256" --tuf-min-policy-version "$TUF_POLICY_FLOOR" \
+  --tuf-cache out/tuf-cache --tuf-python out/tuf-venv/bin/python
+```
+
+Use the same flags with `npm run blueprint:update --` for an explicit local
+update. TUF failures do not fall back to latest and do not modify the workflow.
+Check-only still reports differing pins without updating; it is not an
+enforcement gate. This mode is not enabled in collection CI and does not
+change its qualified blueprint pin.
+The [updater playbook](https://github.com/ai-primitives-attestations/aph-blueprint-ci/blob/main/docs/tuf-updater-playbook.md)
+provides synthetic fixtures, trust responsibilities and recovery limitations.
+No independent authority or immediate revocation is claimed.
+
 Pushes and pull requests validate and build without creating attestations.
 A manual workflow dispatch creates a public attestation for the bundle and
 manifest. Selecting `publish` also creates a public synthetic release after
