@@ -57,6 +57,15 @@ and separately attested as its composition; neither is a runtime dependency
 inventory. No SBOM is automatically generated merely by enabling immutable
 releases.
 
+The [full qualification run](https://github.com/ai-primitives-attestations/aph-example-all-primitives/actions/runs/51994035116)
+passed with blueprint `v0.2.4` and published the immutable
+[`all-primitives-v1.0.3` release](https://github.com/ai-primitives-attestations/aph-example-all-primitives/releases/tag/all-primitives-v1.0.3).
+Its bundle inventory has 26 files; the separate npm inventory has 135 packages.
+The release contains six assets, all checked by the client against the native
+GitHub release attestation. See the
+[blueprint qualification findings](https://github.com/ai-primitives-attestations/aph-blueprint-ci#observed-qualification-results)
+for failed attempts and remaining limitations.
+
 The digest inventory comes from the same build. Attestation verifies artifact
 bytes and signer identity, not content safety, freshness or client-side
 installation. Independent consumers must provision their own trusted
