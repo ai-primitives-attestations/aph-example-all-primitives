@@ -13,10 +13,34 @@ permissions:
 
 jobs:
   blueprint:
-    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@96705ebbb1375ed001148d56f892a76f7f7bb340
+    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@2da23d52f117dfdff4faebba1b31fbadcfe3a4bd
     with:
       collection-file: collections/all-primitives.collection.yml
-      blueprint-ref: 96705ebbb1375ed001148d56f892a76f7f7bb340
+      blueprint-ref: 2da23d52f117dfdff4faebba1b31fbadcfe3a4bd
       bundle-version: 1.0.0
       publish: false
       attest: false
+
+  verify-plugin:
+    needs: blueprint
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - name: Validate standalone and plugin skills
+        run: |
+          npm run validate:skills
+          npm run validate:skills -- --skills-dir plugins/example-plugin/skills
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: blueprint-evidence
+          path: out
+      - name: Check packaged plugin
+        run: python3 tests/check-plugin-bundle.py out/dist/all-primitives/all-primitives.bundle.zip
