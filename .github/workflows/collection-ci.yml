@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   blueprint:
-    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@main
+    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@f2a42e19e244af2defbf6fc41ddda8a3ef447bae
     with:
       collection-file: collections/all-primitives.collection.yml
-      blueprint-ref: main
+      blueprint-ref: f2a42e19e244af2defbf6fc41ddda8a3ef447bae
       publish: false
       attest: false
