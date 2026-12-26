@@ -44,6 +44,19 @@ manifest. Selecting `publish` also creates a public synthetic release after
 the attestation gate passes and runs a separate download-and-verify job.
 Public attestation metadata may be permanently recorded.
 
+The new test release requires repository release immutability. The publisher
+stages all assets in a draft before publication, and GitHub then supplies a
+native release attestation. The previous `all-primitives-v1.0.0` release stays
+mutable. Use `gh release verify TAG` and `gh release verify-asset TAG FILE`
+with this repository selected to check native release membership.
+
+Each new bundle includes two separate release-side SPDX documents:
+`bundle.spdx.json` describes the ZIP's actual files, while `toolchain.spdx.json`
+describes npm build-tool dependencies. The former is verified against the ZIP
+and separately attested as its composition; neither is a runtime dependency
+inventory. No SBOM is automatically generated merely by enabling immutable
+releases.
+
 The digest inventory comes from the same build. Attestation verifies artifact
 bytes and signer identity, not content safety, freshness or client-side
 installation. Independent consumers must provision their own trusted

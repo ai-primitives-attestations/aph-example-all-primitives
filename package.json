@@ -1,5 +1,6 @@
 {
   "name": "aph-example-all-primitives",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "validate": "ai-primitives-hub collection validate",
