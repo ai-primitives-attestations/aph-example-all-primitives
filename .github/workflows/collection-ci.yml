@@ -1,0 +1,19 @@
+name: Collection CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blueprint:
+    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@main
+    with:
+      collection-file: collections/all-primitives.collection.yml
+      blueprint-ref: main
+      publish: false
+      attest: false

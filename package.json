@@ -1,0 +1,15 @@
+{
+  "name": "aph-example-all-primitives",
+  "private": true,
+  "scripts": {
+    "validate": "validate-collections",
+    "validate:verbose": "validate-collections --verbose",
+    "build": "build-collection-bundle",
+    "build-collection-bundle": "build-collection-bundle",
+    "compute-collection-version": "compute-collection-version",
+    "publish-collections": "publish-collections"
+  },
+  "dependencies": {
+    "@prompt-registry/collection-scripts": "1.0.6"
+  }
+}

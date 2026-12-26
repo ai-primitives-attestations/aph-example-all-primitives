@@ -1,0 +1,5 @@
+{
+  "event": "pre-commit",
+  "command": "echo synthetic hook",
+  "description": "Synthetic hook fixture"
+}

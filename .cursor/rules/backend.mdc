@@ -1,0 +1,5 @@
+---
+description: Synthetic backend rule
+alwaysApply: false
+---
+Use exact error reasons and avoid silent fallbacks.

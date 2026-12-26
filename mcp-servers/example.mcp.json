@@ -1,0 +1,6 @@
+{
+  "type": "http",
+  "url": "https://example.invalid/mcp",
+  "disabled": true,
+  "description": "Synthetic MCP server fixture"
+}

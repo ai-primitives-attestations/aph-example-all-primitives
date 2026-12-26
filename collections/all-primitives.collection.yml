@@ -1,0 +1,74 @@
+id: all-primitives
+name: All Primitives Example
+description: Synthetic collection covering every supported AI Primitives Hub primitive kind.
+version: 1.0.0
+author: AI Primitives Attestations
+tags:
+  - test
+  - synthetic
+  - all-primitives
+items:
+  - path: prompts/review.prompt.md
+    kind: prompt
+    title: Synthetic Review Prompt
+  - path: instructions/review.instructions.md
+    kind: instruction
+    title: Synthetic Review Instruction
+  - path: chat-modes/review.chatmode.md
+    kind: chat-mode
+    title: Synthetic Review Chat Mode
+  - path: agents/reviewer.agent.md
+    kind: agent
+    title: Synthetic Reviewer Agent
+  - path: skills/example-skill/SKILL.md
+    kind: skill
+    title: Synthetic Skill
+  - path: plugins/example-plugin/plugin.json
+    kind: plugin
+    title: Synthetic Plugin
+  - path: hooks/pre-commit.hook.json
+    kind: hook
+    title: Synthetic Hook
+  - path: mcp-servers/example.mcp.json
+    kind: mcp-server
+    title: Synthetic MCP Server
+  - path: .kiro/steering/api-standards.md
+    kind: steering
+    title: Synthetic Steering
+  - path: .kiro/specs/example/requirements.md
+    kind: spec
+    title: Synthetic Spec
+  - path: .claude/commands/deploy.md
+    kind: command
+    title: Synthetic Command
+  - path: .cursor/rules/backend.mdc
+    kind: rule
+    title: Synthetic Rule
+  - path: .claude/output-styles/terse.md
+    kind: output-style
+    title: Synthetic Output Style
+  - path: .opencode/tools/database.py
+    kind: tool
+    title: Synthetic Tool
+  - path: powers/example/POWER.md
+    kind: power
+    title: Synthetic Power
+  - path: knowledge/onboarding.md
+    kind: knowledge
+    title: Synthetic Knowledge
+  - path: playbooks/bug-fix.md
+    kind: playbook
+    title: Synthetic Playbook
+mcp:
+  items:
+    example-mcp:
+      type: http
+      url: https://example.invalid/mcp
+      disabled: true
+readme:
+  path: README.md
+display:
+  color: "#3776AB"
+  icon: test-tube
+  ordering: manual
+  show_badge: true
