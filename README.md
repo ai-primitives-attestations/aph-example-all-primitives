@@ -50,8 +50,8 @@ Markdown reports, scan status and their digest bindings accompany the evidence;
 findings or scanner failure do not block release. A failed/incomplete scan is
 not a clean result. Scanner evidence includes its signed upstream build
 provenance and Git signature when verified; unavailable evidence is explicitly
-marked, not treated as verified. The caller pins blueprint v0.4.0; its
-signed v1.0.5 qualification encountered a post-publication verification
+marked, not treated as verified. The caller pins blueprint v0.4.1. The earlier
+v0.4.0 signed v1.0.5 qualification encountered a post-publication verification
 failure, followed by successful independent client verification. See the
 [scan playbook](https://github.com/ai-primitives-attestations/aph-blueprint-ci/blob/main/docs/security-scan-playbook.md)
 for scope, attestation and limitations.
