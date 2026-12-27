@@ -52,7 +52,9 @@ not a clean result. Scanner evidence includes its signed upstream build
 provenance and Git signature when verified; unavailable evidence is explicitly
 marked, not treated as verified. The caller pins blueprint v0.4.1. The earlier
 v0.4.0 signed v1.0.5 qualification encountered a post-publication verification
-failure, followed by successful independent client verification. See the
+failure, followed by successful independent client verification. The
+[v1.0.6 hosted qualification](https://github.com/ai-primitives-attestations/aph-example-all-primitives/actions/runs/52170822775)
+passed for both collections. See the
 [scan playbook](https://github.com/ai-primitives-attestations/aph-blueprint-ci/blob/main/docs/security-scan-playbook.md)
 for scope, attestation and limitations.
 
