@@ -1,0 +1,3 @@
+[submodule "synthetic-source"]
+	path = vendor/synthetic-source
+	url = https://github.com/ai-primitives-attestations/aph-blueprint-ci.git

@@ -10,12 +10,18 @@ MCP entry elsewhere in the collection is disabled and points to a non-routable
 example domain. Other kinds are minimal fixtures, not proof of client
 functionality. These fixtures contain no credentials or personal data.
 
+The repository also includes a thin-wrapper `vendored-fixture` collection.
+Its authored MIT skill comes from the blueprint repository through a pinned
+Git submodule. No real third-party example is redistributed.
+See [the fixture provenance](docs/vendored-fixture.md).
+
 ## Local checks
 
 Use Node.js 24 or later:
 
 ```sh
 npm ci
+git submodule update --init --recursive
 npm run validate
 npm run validate:skills
 npm run validate:skills -- --skills-dir plugins/example-plugin/skills
@@ -31,6 +37,13 @@ python3 tests/check-plugin-bundle.py out/dist/all-primitives/all-primitives.bund
 ```
 
 ## Blueprint maintenance and attestation
+
+The CI caller omits `collection-file`: it discovers both manifests under the
+conventional `collections/` folder. Override `collections-folder` only for a
+different layout, or `collection-file` for an intentional single selection.
+Each collection has separate build/attestation/gate artifacts and its own release.
+The [discovery playbook](https://github.com/ai-primitives-attestations/aph-blueprint-ci/blob/main/docs/collection-discovery-playbook.md)
+documents these conventions and the new worker signer identity.
 
 `npm run blueprint:check` compares both workflow pins to the latest published
 blueprint release and reports differences without changing files. Run

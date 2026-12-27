@@ -18,11 +18,10 @@ permissions:
 
 jobs:
   blueprint:
-    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@d0b159866afb98920166450cfacb6a6d75d45891
+    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@74f61dde35a6a0f7a4870c3fb1c4badc7d2e6be1
     with:
-      collection-file: collections/all-primitives.collection.yml
-      blueprint-ref: d0b159866afb98920166450cfacb6a6d75d45891
-      bundle-version: 1.0.3
+      blueprint-ref: 74f61dde35a6a0f7a4870c3fb1c4badc7d2e6be1
+      bundle-version: 1.0.4
       immutable-release: true
       publish: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
       attest: ${{ github.event_name == 'workflow_dispatch' }}
@@ -62,7 +61,24 @@ jobs:
           npm run validate:skills -- --skills-dir plugins/example-plugin/skills
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: blueprint-evidence
+          name: blueprint-evidence-all-primitives
           path: out
       - name: Check packaged plugin
         run: python3 tests/check-plugin-bundle.py out/dist/all-primitives/all-primitives.bundle.zip
+
+  verify-vendored:
+    needs: blueprint
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: blueprint-evidence-vendored-fixture
+          path: out
+      - name: Compare bundled resources with the committed gitlink
+        run: python3 tests/check-vendored-bundle.py out/dist/vendored-fixture/vendored-fixture.bundle.zip

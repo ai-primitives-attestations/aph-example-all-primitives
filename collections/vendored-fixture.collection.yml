@@ -1,0 +1,12 @@
+id: vendored-fixture
+name: Synthetic Vendored Fixture
+description: Authored MIT synthetic skill packaged from a pinned Git submodule, not real third-party content.
+version: 1.0.0
+author: AI Primitives Attestations
+tags: [synthetic, submodule, test]
+items:
+  - path: vendor/synthetic-source/fixtures/vendor-source/skills/synthetic/SKILL.md
+    kind: skill
+    title: Synthetic Vendored Skill
+readme:
+  path: docs/vendored-fixture.md
