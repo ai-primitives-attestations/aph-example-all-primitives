@@ -75,7 +75,8 @@ No independent authority or immediate revocation is claimed.
 
 Pushes and pull requests validate and build without creating attestations.
 A manual workflow dispatch creates a public attestation for the bundle and
-manifest. Selecting `publish` also creates a public synthetic release after
+manifest of each collection, as well as the two SBOM documents and signed ZIP
+composition. Selecting `publish` also creates public synthetic releases after
 the attestation gate passes and runs a separate download-and-verify job.
 Public attestation metadata may be permanently recorded.
 
@@ -92,7 +93,7 @@ and separately attested as its composition; neither is a runtime dependency
 inventory. No SBOM is automatically generated merely by enabling immutable
 releases.
 
-The [full qualification run](https://github.com/ai-primitives-attestations/aph-example-all-primitives/actions/runs/51994035116)
+The [earlier single-collection qualification run](https://github.com/ai-primitives-attestations/aph-example-all-primitives/actions/runs/51994035116)
 passed with blueprint `v0.2.4` and published the immutable
 [`all-primitives-v1.0.3` release](https://github.com/ai-primitives-attestations/aph-example-all-primitives/releases/tag/all-primitives-v1.0.3).
 Its bundle inventory has 26 files; the separate npm inventory has 135 packages.
@@ -100,6 +101,24 @@ The release contains six assets, all checked by the client against the native
 GitHub release attestation. See the
 [blueprint qualification findings](https://github.com/ai-primitives-attestations/aph-blueprint-ci#observed-qualification-results)
 for failed attempts and remaining limitations.
+
+The latest [two-collection qualification](https://github.com/ai-primitives-attestations/aph-example-all-primitives/actions/runs/52101516852)
+passed with [blueprint v0.3.0](https://github.com/ai-primitives-attestations/aph-blueprint-ci/releases/tag/v0.3.0),
+without explicit collection selection. It published:
+
+- [all-primitives-v1.0.4](https://github.com/ai-primitives-attestations/aph-example-all-primitives/releases/tag/all-primitives-v1.0.4):
+  26 packaged files and a verified plugin.
+- [vendored-fixture-v1.0.4](https://github.com/ai-primitives-attestations/aph-example-all-primitives/releases/tag/vendored-fixture-v1.0.4):
+  seven packaged files and exact pinned skill, checklist and MIT-license bytes.
+
+Both have six immutable release assets. Both server gates and fresh-download
+clients passed, including all four provenance subjects, signed composition,
+native asset membership and modified-ZIP rejection. A separate local client
+also verified both releases, including tampering with the original filenames.
+The [qualification record](https://github.com/ai-primitives-attestations/aph-blueprint-ci/blob/main/docs/collection-discovery-playbook.md#public-end-to-end-qualification)
+contains the exact source/worker pins. Future documentation commits do not
+change those release source pins. Select a new bundle version before another
+publishing dispatch; the immutable 1.0.4 tags cannot be reused.
 
 The digest inventory comes from the same build. Attestation verifies artifact
 bytes and signer identity, not content safety, freshness or client-side
