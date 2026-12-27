@@ -18,11 +18,12 @@ permissions:
 
 jobs:
   blueprint:
-    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@74f61dde35a6a0f7a4870c3fb1c4badc7d2e6be1
+    uses: ai-primitives-attestations/aph-blueprint-ci/.github/workflows/reusable-collection.yml@80b7c4b1b2e89152be4e658c62445fddf580cd82
     with:
-      blueprint-ref: 74f61dde35a6a0f7a4870c3fb1c4badc7d2e6be1
-      bundle-version: 1.0.4
+      blueprint-ref: 80b7c4b1b2e89152be4e658c62445fddf580cd82
+      bundle-version: 1.0.5
       immutable-release: true
+      security-scan: true
       publish: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
       attest: ${{ github.event_name == 'workflow_dispatch' }}
 

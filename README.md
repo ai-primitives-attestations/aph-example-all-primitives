@@ -45,6 +45,15 @@ Each collection has separate build/attestation/gate artifacts and its own releas
 The [discovery playbook](https://github.com/ai-primitives-attestations/aph-blueprint-ci/blob/main/docs/collection-discovery-playbook.md)
 documents these conventions and the new worker signer identity.
 
+The caller opts into informational static scanning of each built ZIP. JSON and
+Markdown reports, scan status and their digest bindings accompany the evidence;
+findings or scanner failure do not block release. A failed/incomplete scan is
+not a clean result. The currently pinned scan-enabled blueprint is an
+unreleased experimental commit, so the latest-release update checker will warn
+until an appropriate blueprint release is published. See the
+[scan playbook](https://github.com/ai-primitives-attestations/aph-blueprint-ci/blob/main/docs/security-scan-playbook.md)
+for scope, attestation and limitations.
+
 `npm run blueprint:check` compares both workflow pins to the latest published
 blueprint release and reports differences without changing files. Run
 `npm run blueprint:update` to update both pins locally, then review and commit
